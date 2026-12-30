@@ -1,0 +1,2267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVPP Student Portal</title>
+<meta name="theme-color" content="#087cf5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SVPP Portal">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/collge-logo.png.jpg">
+<link rel="apple-touch-icon" href="/collge-logo.png.jpg">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#dff3ed;color:#222}
+.theme-toggle{
+ width:46px;height:46px;border-radius:50%;border:1px solid #4f5c70;
+ background:#273247;color:#ffd166;font-size:20px;padding:0;
+ display:inline-flex;align-items:center;justify-content:center
+}
+body.dark-theme{background:#0b1220;color:#dce7f5}
+body.dark-theme .container,
+body.dark-theme .register-box,
+body.dark-theme .profile,
+body.dark-theme .item,
+body.dark-theme .card{background:#162033;color:#dce7f5}
+body.dark-theme .container{border-color:#4da3ff}
+body.dark-theme .banner h2,
+body.dark-theme .welcome,
+body.dark-theme .content h2,
+body.dark-theme .register-box h2,
+body.dark-theme .card h3{color:#82baff}
+body.dark-theme .card p,
+body.dark-theme .profile p{color:#b9c8dc}
+body.dark-theme input,
+body.dark-theme select{background:#0f1929;color:#edf4ff;border-color:#3a4b66}
+body.dark-theme .semesters button{background:#162033;border-color:#3a4b66;color:#82baff}
+body.dark-theme .semesters button:hover,
+body.dark-theme .semesters button.active{background:#087cf5;color:white}
+body.dark-theme .attendance-table,
+body.dark-theme .results-table,
+body.dark-theme .timetable-table{background:#162033}
+body.dark-theme .attendance-table td,
+body.dark-theme .attendance-table th,
+body.dark-theme .results-table td,
+body.dark-theme .results-table th,
+body.dark-theme .timetable-table td,
+body.dark-theme .timetable-table th{border-color:#3a4b66}
+body.dark-theme .footer{color:#9fb0c7}
+body.dark-theme .theme-toggle{background:#ffd166;color:#172033;border-color:#ffe29a}
+.hidden{display:none!important}
+button{cursor:pointer}
+
+/* LOGIN */
+.container{
+ max-width:1300px;margin:20px auto;background:white;
+ border:9px solid #087cf5;border-radius:22px;overflow:hidden;
+}
+.banner{text-align:center;padding:30px 10px}
+.banner-logo{width:160px;height:160px;object-fit:contain;margin-bottom:10px}
+.banner-heading{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:nowrap}
+.banner-heading img{width:190px;height:190px;object-fit:contain}
+.banner-text{text-align:center}
+.banner h1{color:#bd302b;font-size:clamp(18px,2.6vw,34px);line-height:1.15}
+.banner h2{color:#102d59;margin-top:8px;font-size:clamp(16px,2vw,26px)}
+.notice{background:#ffeb35;padding:15px;text-align:center;font-weight:bold}
+.login-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:25px}
+.quick,.login-box{padding:35px;border-radius:20px;min-height:450px}
+.quick{background:#087cf5;color:white}
+.login-box{background:#4b998d;color:white}
+h2{text-align:center;margin-bottom:25px}
+.quick a{
+ display:block;background:#ffffff30;padding:17px;
+ margin:12px 0;border-radius:10px;color:white;text-decoration:none
+}
+label{display:block;margin:15px 0 8px}
+input,select{
+ width:100%;padding:14px;border:1px solid #ccc;
+ border-radius:9px;font-size:16px;background:white;
+}
+.btn{
+ width:100%;padding:15px;border:0;border-radius:9px;
+ background:#006b59;color:white;margin-top:20px;font-size:16px
+}
+.btn:hover{background:#004b40}
+.links{text-align:center;margin-top:20px;line-height:2}
+.links a{color:#ffef51;cursor:pointer}
+.message{text-align:center;margin-top:12px;font-weight:bold}
+.login-footer{
+ display:flex;justify-content:space-between;
+ margin-top:30px;padding-top:20px;border-top:1px solid #ffffff55
+}
+.login-footer a{color:#ffef51}
+
+/* REGISTER */
+.register-box{
+ max-width:520px;margin:35px auto;background:white;
+ padding:30px;border-radius:18px;box-shadow:0 5px 20px #7774
+}
+.register-box h2{color:#087cf5}
+.register-box .btn{background:#087cf5}
+.register-box .links a{color:#087cf5}
+
+/* DASHBOARD */
+.navbar{
+ background:#10192d;color:white;padding:18px 25px;
+ display:flex;justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:15px
+}
+.navbar h3{font-size:21px}
+.navbar-brand{display:flex;align-items:center;gap:10px}
+.navbar-logo{width:58px;height:58px;object-fit:contain;background:white;border-radius:50%;padding:4px}
+.nav-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.nav-buttons button{
+ padding:11px 15px;background:#273247;color:white;
+ border:1px solid #555;border-radius:8px
+}
+.nav-buttons .logout{background:#d92727}
+.welcome{text-align:center;color:#54117c;margin:30px 10px}
+.profile{
+ background:white;margin:20px 25px;padding:30px;
+ border-radius:15px;display:grid;grid-template-columns:1fr 1fr;gap:15px
+}
+.profile p{margin:12px 0;color:#2879c1;font-size:17px}
+.profile b{color:#31985b}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:22px;padding:25px 5%
+}
+.card{
+ background:linear-gradient(145deg,#ffffff,#f3f8ff);
+ padding:28px 22px;border:1px solid #dfe9f5;
+ border-radius:20px;text-align:left;min-height:210px;
+ box-shadow:0 10px 28px rgba(32,73,116,.12);
+ transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+ position:relative;overflow:hidden
+}
+.card::before{
+ content:"";position:absolute;right:-35px;top:-35px;
+ width:110px;height:110px;border-radius:50%;
+ background:linear-gradient(135deg,#087cf5,#53b7ff);opacity:.10
+}
+.card:hover{
+ transform:translateY(-8px);
+ border-color:#087cf5;
+ box-shadow:0 18px 38px rgba(32,73,116,.20)
+}
+.card .emoji{
+ display:flex;align-items:center;justify-content:center;
+ width:58px;height:58px;border-radius:16px;
+ background:linear-gradient(135deg,#087cf5,#35a7ef);
+ box-shadow:0 8px 18px rgba(8,124,245,.28);
+ font-size:29px;margin-bottom:18px
+}
+.card h3{color:#173f67;margin:0 0 8px;font-size:20px}
+.card p{color:#66758a;min-height:40px;line-height:1.45}
+.card button{
+ background:#087cf5;color:white;border:0;
+ padding:11px 16px;border-radius:10px;margin-top:14px;
+ box-shadow:0 6px 14px rgba(8,124,245,.20)
+}
+.card button:hover{background:#0563c7}
+
+.card:nth-child(1){--card-accent:#087cf5;--card-accent-2:#53b7ff}
+.card:nth-child(2){--card-accent:#7c3aed;--card-accent-2:#b56cff}
+.card:nth-child(3){--card-accent:#f59e0b;--card-accent-2:#ffd166}
+.card:nth-child(4){--card-accent:#10b981;--card-accent-2:#66d7b2}
+.card:nth-child(5){--card-accent:#ef476f;--card-accent-2:#ff8fab}
+.card:nth-child(6){--card-accent:#0ea5a8;--card-accent-2:#5eead4}
+.card:nth-child(n){background:linear-gradient(145deg,#ffffff, color-mix(in srgb,var(--card-accent) 7%,#f7faff))}
+.card:nth-child(n)::before{background:linear-gradient(135deg,var(--card-accent),var(--card-accent-2))}
+.card:nth-child(n) .emoji{background:linear-gradient(135deg,var(--card-accent),var(--card-accent-2));box-shadow:0 8px 18px color-mix(in srgb,var(--card-accent) 28%,transparent)}
+.card:nth-child(n):hover{border-color:var(--card-accent);box-shadow:0 18px 38px color-mix(in srgb,var(--card-accent) 18%,transparent)}
+.card:nth-child(n) h3{color:var(--card-accent)}
+.card:nth-child(n) button{background:var(--card-accent);box-shadow:0 6px 14px color-mix(in srgb,var(--card-accent) 24%,transparent)}
+
+@media(max-width:980px){
+ .cards{grid-template-columns:repeat(2,1fr)}
+}
+.content{max-width:1100px;margin:30px auto;padding:25px}
+.content h2{color:#175d8e}
+.back{
+ background:#087cf5;color:white;border:0;
+ padding:12px 20px;border-radius:8px;margin-bottom:20px
+}
+.semesters{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:15px;margin:20px 0
+}
+.semesters button{
+ padding:20px;background:white;border:2px solid #ddd;
+ border-radius:10px;color:#176b8d;font-weight:bold
+}
+.semesters button:hover{background:#087cf5;color:white}
+.subjects{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;margin-top:20px
+}
+.item{background:white;padding:22px;border-radius:12px}
+.item h3{color:#278d6b;margin-bottom:10px}
+.item button{
+ margin-top:15px;padding:10px;background:#087cf5;
+ color:white;border:0;border-radius:7px
+}
+.footer{text-align:center;padding:25px;color:#666}
+.attendance-table{width:100%;border-collapse:collapse;margin-top:15px;background:white}
+.attendance-table th,.attendance-table td{border:1px solid #ddd;padding:10px;text-align:left}
+.attendance-table th{background:#087cf5;color:white}
+.results-table{width:100%;border-collapse:collapse;margin-top:15px;background:white}
+.results-table th,.results-table td{border:1px solid #ddd;padding:10px;text-align:left}
+.results-table th{background:#087cf5;color:white}
+.timetable-table{width:100%;border-collapse:collapse;margin-top:15px;background:white}
+.timetable-table th,.timetable-table td{border:1px solid #ddd;padding:10px;text-align:left}
+.timetable-table th{background:#087cf5;color:white}
+
+@media(max-width:750px){
+ .login-grid{grid-template-columns:1fr;padding:11px}
+ .quick,.login-box{min-height:auto;padding:23px}
+ .cards{grid-template-columns:1fr;padding:18px 12px;gap:15px}
+ .card{min-height:190px;padding:24px 20px}
+ .profile{grid-template-columns:1fr;margin:15px}
+ .semesters{grid-template-columns:repeat(2,1fr)}
+ .navbar{justify-content:center}
+ .banner-heading{justify-content:center;flex-direction:column;text-align:center}
+ .banner-heading img{width:130px;height:130px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<section id="loginPage">
+ <div class="container">
+
+  <div class="banner">
+   <div class="banner-heading">
+    <img src="/collge-logo.png.jpg" alt="SVPCET College Logo">
+    <div class="banner-text">
+     <h1>SRI VENKATESA PERUMAL COLLEGE</h1>
+     <h1>OF ENGINEERING & TECHNOLOGY</h1>
+     <h1>PUTTUR</h1>
+     <h2>SVPP (AUTONOMOUS)</h2>
+     <p style="margin-top:10px">ESTD: 2001 | STUDENT PORTAL</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="notice">📢 WELCOME TO SVPP STUDENT PORTAL</div>
+
+  <div class="login-grid">
+
+   <div class="quick">
+    <h2>Quick Links</h2>
+    <a href="#">📄 Lab Schedules</a>
+    <a href="#">📝 CAI Nominal Rolls</a>
+    <a href="#">📊 CAI Cumulative Attendance</a>
+    <a href="#">📑 CAI Internal Marks</a>
+    <a href="#">📅 Time Tables</a>
+   </div>
+
+   <div class="login-box">
+    <h2>Student Login</h2>
+
+    <form id="loginForm">
+     <label>Roll Number</label>
+     <input id="loginRoll" type="text"
+      placeholder="ENTER ROLL NUMBER" required>
+
+     <label>Password</label>
+     <input id="loginPassword" type="password"
+      placeholder="Enter Password" required>
+
+     <button type="submit" class="btn">Login</button>
+    </form>
+
+    <p id="loginMessage" class="message"></p>
+
+    <div class="links">
+     <p>Don't have an account?
+      <a href="#" id="registerLink">Register here</a>
+     </p>
+     <a href="#" id="forgotLink">Forgot your password?</a>
+    </div>
+
+    <div class="login-footer">
+     <a href="#" id="facultyLink">
+      Faculty Portal →
+     </a>
+     <a href="#" id="adminLink">
+      Admin Portal →
+     </a>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- REGISTRATION -->
+<section id="registerPage" class="hidden">
+
+ <div class="register-box">
+
+  <h2>Student Registration</h2>
+
+  <form id="registerForm">
+
+   <label>Student Name</label>
+   <input id="regName" type="text"
+    placeholder="Enter Full Name" required>
+
+   <label>Roll Number</label>
+   <input id="regRoll" type="text"
+    placeholder="Enter Roll Number" required>
+
+   <label>Email</label>
+   <input id="regEmail" type="email"
+    placeholder="Enter Email" required>
+
+   <label>Phone Number</label>
+   <input id="regPhone" type="tel" maxlength="10"
+    pattern="[0-9]{10}"
+    placeholder="Enter 10 digit phone number" required>
+
+   <label>Department</label>
+
+   <select id="regDept" required>
+    <option value="">Select Department</option>
+    <option value="CSE">CSE</option>
+    <option value="Artificial Intelligence (AI)">Artificial Intelligence (AI)</option>
+    <option value="Data Science">Data Science</option>
+    <option value="ECE">ECE</option>
+    <option value="EEE">EEE</option>
+    <option value="Mechanical">Mechanical</option>
+    <option value="Civil">Civil</option>
+   </select>
+
+   <label>Password</label>
+   <input id="regPassword" type="password"
+    minlength="6" placeholder="Create Password" required>
+
+   <label>Confirm Password</label>
+   <input id="regConfirm" type="password"
+    minlength="6" placeholder="Confirm Password" required>
+
+   <button type="submit" class="btn">Create Account</button>
+
+  </form>
+
+  <p id="registerMessage" class="message"></p>
+
+  <div class="links">
+   Already have an account?
+   <a href="#" id="loginLink">Login Here</a>
+  </div>
+
+ </div>
+</section>
+
+<!-- STAFF LOGIN -->
+<section id="staffLoginPage" class="hidden">
+ <div class="register-box">
+  <h2 id="staffLoginTitle">Staff Login</h2>
+  <form id="staffLoginForm">
+   <input id="staffRole" type="hidden" value="faculty">
+
+   <label>Username</label>
+   <input id="staffUsername" type="text" placeholder="Enter Username" required>
+
+   <label>Password</label>
+   <input id="staffPassword" type="password" placeholder="Enter Password" required>
+
+   <button type="submit" class="btn">Login</button>
+  </form>
+  <p id="staffLoginMessage" class="message"></p>
+  <div class="links">
+   <a href="#" id="staffBackLink">Back to Student Login</a>
+  </div>
+ </div>
+</section>
+
+<!-- FORGOT PASSWORD -->
+<section id="forgotPage" class="hidden">
+ <div class="register-box">
+  <h2>Forgot Password</h2>
+  <form id="forgotForm">
+   <label>Roll Number or Registered Email</label>
+   <input id="forgotIdentity" type="text" placeholder="Enter Roll Number or Email" required>
+   <button type="submit" class="btn">Send OTP</button>
+  </form>
+  <form id="otpVerifyForm" class="hidden">
+   <label>Enter 6-digit OTP</label>
+   <input id="forgotOtp" type="text" inputmode="numeric" maxlength="6"
+    pattern="[0-9]{6}" placeholder="Enter OTP" required>
+   <button type="submit" class="btn">Verify OTP</button>
+  </form>
+  <form id="otpResetForm" class="hidden">
+   <label>New Password</label>
+   <input id="otpNewPassword" type="password" minlength="6" required>
+   <label>Confirm New Password</label>
+   <input id="otpConfirmPassword" type="password" minlength="6" required>
+   <button type="submit" class="btn">Reset Password</button>
+  </form>
+  <p id="forgotPageMessage" class="message"></p>
+  <div class="links">
+   <a href="#" id="forgotBackLink">Back to Login</a>
+  </div>
+ </div>
+</section>
+
+<!-- PASSWORD RESET -->
+<section id="resetPage" class="hidden">
+ <div class="register-box">
+  <h2>Reset Password</h2>
+  <form id="resetForm">
+   <label>New Password</label>
+   <input id="resetPassword" type="password" minlength="6" required>
+   <label>Confirm New Password</label>
+   <input id="resetConfirmPassword" type="password" minlength="6" required>
+   <button type="submit" class="btn">Reset Password</button>
+  </form>
+  <p id="resetMessage" class="message"></p>
+  <div class="links"><a href="/" id="resetBackLink">Back to Login</a></div>
+ </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboardPage" class="hidden">
+
+ <nav class="navbar">
+  <div class="navbar-brand">
+   <img class="navbar-logo" src="/collge-logo.png.jpg" alt="SVPCET Logo">
+   <h3 id="portalTitle">🎓 SVPCET Student Portal</h3>
+  </div>
+
+  <div class="nav-buttons">
+   <button id="themeToggle" class="theme-toggle" type="button" title="Switch theme" aria-label="Switch theme">🌙</button>
+   <button id="homeButton">Dashboard</button>
+   <button data-open="materials">Materials</button>
+   <button data-open="papers">Previous Papers</button>
+   <button data-open="results">Results</button>
+   <button data-open="attendance">Attendance</button>
+   <button data-open="timetable">Timetable</button>
+    <button id="settingsButton">Settings</button>
+   <button id="logoutButton" class="logout">Logout</button>
+  </div>
+ </nav>
+
+ <div id="homeSection">
+
+  <h1 class="welcome" id="welcomeTitle">
+   Welcome, <span id="studentName"></span>!
+  </h1>
+
+  <div class="profile">
+
+   <div>
+    <p><b>Name:</b> <span id="pName"></span></p>
+    <p><b>Roll No:</b> <span id="pRoll"></span></p>
+    <p><b>Phone:</b> <span id="pPhone"></span></p>
+   </div>
+
+   <div>
+    <p><b>Email:</b> <span id="pEmail"></span></p>
+    <p><b>Department:</b> <span id="pDept"></span></p>
+    <p><b>Login Time:</b> <span id="pTime"></span></p>
+   </div>
+  </div>
+
+  <div class="cards">
+
+   <div class="card">
+    <div class="emoji">📚</div>
+    <h3>Study Materials</h3>
+    <p>Subject-wise study materials</p>
+    <button data-open="materials">Open Materials</button>
+   </div>
+
+   <div class="card">
+    <div class="emoji">📄</div>
+    <h3>Previous Question Papers</h3>
+    <p>Previous semester papers</p>
+    <button data-open="papers">View Papers</button>
+   </div>
+
+   <div class="card">
+    <div class="emoji">🎓</div>
+    <h3>Semester Results</h3>
+    <p>Check semester-wise results</p>
+    <button data-open="results">View Results</button>
+   </div>
+
+   <div class="card">
+    <div class="emoji">✅</div>
+    <h3>Attendance</h3>
+    <p>View or manage attendance</p>
+    <button data-open="attendance">Open Attendance</button>
+   </div>
+
+   <div class="card">
+    <div class="emoji">📅</div>
+    <h3>Department Timetable</h3>
+    <p>View weekly class schedule</p>
+    <button data-open="timetable">Open Timetable</button>
+   </div>
+
+
+   <div class="card" id="facultyToolsCard" style="display:none">
+    <div class="emoji">🏫</div>
+    <h3>Faculty Teaching Tools</h3>
+    <p>Manage class attendance and student results</p>
+    <button data-open="attendance">Manage Attendance</button>
+    <button data-open="results" style="margin-left:8px">Manage Results</button>
+   </div>
+
+  </div>
+ </div>
+
+  <!-- SETTINGS -->
+  <div id="settingsSection" class="content hidden">
+   <button class="back" id="settingsBack">← Back</button>
+   <h2>⚙️ Account Settings</h2>
+
+   <div class="register-box">
+    <h2>Update Profile</h2>
+    <form id="profileForm">
+     <label>Name</label>
+     <input id="profileName" type="text" required>
+
+     <label id="profileEmailLabel">Email</label>
+     <input id="profileEmail" type="email">
+
+     <label id="profilePhoneLabel">Phone Number</label>
+     <input id="profilePhone" type="tel" maxlength="10" pattern="[0-9]{10}">
+
+     <label>Department</label>
+     <input id="profileDept" type="text" required>
+
+     <button type="submit" class="btn">Save Profile</button>
+    </form>
+    <p id="profileMessage" class="message"></p>
+   </div>
+
+   <div class="register-box">
+    <h2>Change Password</h2>
+    <form id="passwordForm">
+     <label>Current Password</label>
+     <input id="currentPassword" type="password" required>
+
+     <label>New Password</label>
+     <input id="newPassword" type="password" minlength="6" required>
+
+     <label>Confirm New Password</label>
+     <input id="confirmPassword" type="password" minlength="6" required>
+
+     <button type="submit" class="btn">Change Password</button>
+    </form>
+    <p id="passwordMessage" class="message"></p>
+   </div>
+
+    <div id="studentImportPanel" class="register-box hidden">
+     <h2>Bulk Student Upload</h2>
+     <p>Upload CSV, XLS, or XLSX with columns:</p>
+     <p><b>name, roll, email, phone, department, password</b></p>
+     <button type="button" id="downloadStudentTemplate" class="btn" style="margin-bottom:15px">
+      Download CSV Template
+     </button>
+     <form id="studentImportForm">
+      <label>Student File</label>
+      <input id="studentImportFile" type="file"
+       accept=".csv,.xls,.xlsx,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
+      <button type="submit" class="btn">Upload Students</button>
+     </form>
+     <p id="studentImportMessage" class="message"></p>
+    </div>
+  </div>
+
+ <!-- MATERIALS -->
+ <div id="materialsSection" class="content hidden">
+  <button class="back" data-back>← Back</button>
+  <h2>📚 Study Materials</h2>
+  <label for="materialDepartment">Department</label>
+  <select id="materialDepartment">
+   <option value="All Departments">All Departments</option>
+   <option value="CSE">CSE</option>
+   <option value="Artificial Intelligence (AI)">Artificial Intelligence (AI)</option>
+   <option value="Data Science">Data Science</option>
+   <option value="ECE">ECE</option>
+   <option value="EEE">EEE</option>
+   <option value="Mechanical">Mechanical</option>
+   <option value="Civil">Civil</option>
+  </select>
+  <div class="semesters" id="materialSemesters"></div>
+  <div id="materialOutput"></div>
+  <div id="materialUploadPanel" class="register-box hidden">
+   <h2>Upload Study Material</h2>
+   <form id="materialUploadForm">
+    <label>Department</label>
+    <select id="materialUploadDepartment" required>
+     <option value="CSE">CSE</option>
+     <option value="Artificial Intelligence (AI)">Artificial Intelligence (AI)</option>
+     <option value="Data Science">Data Science</option>
+     <option value="ECE">ECE</option>
+     <option value="EEE">EEE</option>
+     <option value="Mechanical">Mechanical</option>
+     <option value="Civil">Civil</option>
+    </select>
+    <label>Semester</label>
+    <select id="materialSemester" required>
+     <option value="1">1 Semester</option><option value="2">2 Semester</option>
+     <option value="3">3 Semester</option><option value="4">4 Semester</option>
+     <option value="5">5 Semester</option><option value="6">6 Semester</option>
+     <option value="7">7 Semester</option><option value="8">8 Semester</option>
+    </select>
+    <label>Subject</label>
+    <input id="materialSubject" type="text" placeholder="Subject name" required>
+    <label>Title</label>
+    <input id="materialTitle" type="text" placeholder="Material title" required>
+    <label>File (PDF or Office, max 20 MB)</label>
+    <input id="materialFile" type="file"
+     accept=".pdf,.doc,.docx,.ppt,.pptx,application/pdf" required>
+    <button type="submit" class="btn">Upload Material</button>
+   </form>
+   <p id="materialUploadMessage" class="message"></p>
+  </div>
+ </div>
+
+ <!-- PAPERS -->
+ <div id="papersSection" class="content hidden">
+  <button class="back" data-back>← Back</button>
+  <h2>📄 Previous Question Papers</h2>
+  <label for="paperDepartment">Department</label>
+  <select id="paperDepartment">
+   <option value="All Departments">All Departments</option>
+   <option value="CSE">CSE</option>
+   <option value="Artificial Intelligence (AI)">Artificial Intelligence (AI)</option>
+   <option value="Data Science">Data Science</option>
+   <option value="ECE">ECE</option>
+   <option value="EEE">EEE</option>
+   <option value="Mechanical">Mechanical</option>
+   <option value="Civil">Civil</option>
+  </select>
+  <div class="semesters" id="paperSemesters"></div>
+  <div id="paperOutput"></div>
+   <div id="paperUploadPanel" class="register-box hidden">
+    <h2>Upload Previous Paper</h2>
+    <form id="paperUploadForm">
+     <label>Department</label>
+     <select id="paperUploadDepartment" required>
+      <option value="CSE">CSE</option>
+      <option value="Artificial Intelligence (AI)">Artificial Intelligence (AI)</option>
+      <option value="Data Science">Data Science</option>
+      <option value="ECE">ECE</option>
+      <option value="EEE">EEE</option>
+      <option value="Mechanical">Mechanical</option>
+      <option value="Civil">Civil</option>
+     </select>
+     <label>Semester</label>
+     <select id="paperSemester" required>
+      <option value="1">1 Semester</option><option value="2">2 Semester</option>
+      <option value="3">3 Semester</option><option value="4">4 Semester</option>
+      <option value="5">5 Semester</option><option value="6">6 Semester</option>
+      <option value="7">7 Semester</option><option value="8">8 Semester</option>
+     </select>
+     <label>Subject</label>
+     <input id="paperSubject" type="text" placeholder="Subject name" required>
+     <label>Title</label>
+     <input id="paperTitle" type="text" placeholder="Exam / paper title" required>
+     <label>Year</label>
+     <input id="paperYear" type="number" min="2000" max="2100" placeholder="2026">
+     <label>File (PDF or Office, max 20 MB)</label>
+     <input id="paperFile" type="file"
+      accept=".pdf,.doc,.docx,.ppt,.pptx,application/pdf" required>
+     <button type="submit" class="btn">Upload Previous Paper</button>
+    </form>
+    <p id="paperUploadMessage" class="message"></p>
+   </div>
+ </div>
+
+ <!-- RESULTS -->
+ <div id="resultsSection" class="content hidden">
+  <button class="back" data-back>← Back</button>
+  <h2>🎓 Semester Results</h2>
+  <div class="semesters" id="resultSemesters"></div>
+  <div id="resultOutput"></div>
+  <div id="staffResultsPanel" class="hidden">
+   <div class="profile">
+    <div>
+     <label>Department</label>
+     <select id="resultDepartment">
+      <option value="All Departments">All Departments</option>
+      <option value="CSE">CSE</option>
+      <option value="Artificial Intelligence (AI)">Artificial Intelligence (AI)</option>
+      <option value="Data Science">Data Science</option>
+      <option value="ECE">ECE</option>
+      <option value="EEE">EEE</option>
+      <option value="Mechanical">Mechanical</option>
+      <option value="Civil">Civil</option>
+     </select>
+     <label>Student</label>
+     <select id="resultStudent"></select>
+    </div>
+    <div>
+     <label>Semester</label>
+     <select id="resultSemester">
+      <option value="1">1 Semester</option><option value="2">2 Semester</option>
+      <option value="3">3 Semester</option><option value="4">4 Semester</option>
+      <option value="5">5 Semester</option><option value="6">6 Semester</option>
+      <option value="7">7 Semester</option><option value="8">8 Semester</option>
+     </select>
+    </div>
+   </div>
+   <div class="profile">
+    <div>
+     <label>Subject</label>
+     <input id="resultSubject" type="text" placeholder="Subject name">
+     <label>Internal Marks (0-30)</label>
+     <input id="resultInternal" type="number" min="0" max="30">
+    </div>
+    <div>
+     <label>External Marks (0-70)</label>
+     <input id="resultExternal" type="number" min="0" max="70">
+     <button id="saveResult" class="btn">Save Result</button>
+    </div>
+   </div>
+   <p id="resultMessage" class="message"></p>
+   <div id="staffResultsOutput"></div>
+  </div>
+ </div>
+
+ <!-- ATTENDANCE -->
+ <div id="attendanceSection" class="content hidden">
+  <button class="back" data-back>← Back</button>
+  <h2>✅ Attendance</h2>
+
+  <div id="staffAttendancePanel" class="hidden">
+   <div class="profile">
+    <div>
+     <label>Department</label>
+     <select id="attendanceDepartment">
+      <option value="All Departments">All Departments</option>
+      <option value="CSE">CSE</option>
+      <option value="Artificial Intelligence (AI)">Artificial Intelligence (AI)</option>
+      <option value="Data Science">Data Science</option>
+      <option value="ECE">ECE</option>
+      <option value="EEE">EEE</option>
+      <option value="Mechanical">Mechanical</option>
+      <option value="Civil">Civil</option>
+     </select>
+     <label>Student</label>
+     <select id="attendanceStudent"></select>
+     <label>Semester</label>
+     <select id="attendanceSemester">
+      <option value="1">1 Semester</option><option value="2">2 Semester</option>
+      <option value="3">3 Semester</option><option value="4">4 Semester</option>
+      <option value="5">5 Semester</option><option value="6">6 Semester</option>
+      <option value="7">7 Semester</option><option value="8">8 Semester</option>
+     </select>
+    </div>
+    <div>
+     <label>Subject</label>
+     <input id="attendanceSubject" type="text" placeholder="Subject name">
+     <label>Date</label>
+     <input id="attendanceDate" type="date">
+     <label>Status</label>
+     <select id="attendanceStatus">
+      <option value="present">Present</option>
+      <option value="absent">Absent</option>
+     </select>
+    </div>
+   </div>
+   <button id="saveAttendance" class="btn" style="max-width:300px">Save Attendance</button>
+   <p id="attendanceMessage" class="message"></p>
+   <div id="staffAttendanceOutput"></div>
+  </div>
+
+  <div id="studentAttendancePanel" class="hidden">
+   <div id="studentAttendanceOutput"></div>
+  </div>
+ </div>
+
+  <!-- FEES -->
+  <div id="feesSection" class="content hidden">
+   <button class="back" data-back>← Back</button>
+   <h2>💳 Fee Status</h2>
+   <div id="studentFeeOutput"></div>
+   <div id="staffFeePanel" class="register-box hidden">
+    <h2>Update Student Fee</h2>
+    <label>Department</label>
+    <select id="feeDepartment">
+     <option value="All Departments">All Departments</option>
+     <option value="CSE">CSE</option>
+     <option value="Artificial Intelligence (AI)">Artificial Intelligence (AI)</option>
+     <option value="Data Science">Data Science</option>
+     <option value="ECE">ECE</option>
+     <option value="EEE">EEE</option>
+     <option value="Mechanical">Mechanical</option>
+     <option value="Civil">Civil</option>
+    </select>
+    <label>Semester</label>
+    <select id="feeSemester">
+     <option value="1">1 Semester</option><option value="2">2 Semester</option>
+     <option value="3">3 Semester</option><option value="4">4 Semester</option>
+     <option value="5">5 Semester</option><option value="6">6 Semester</option>
+     <option value="7">7 Semester</option><option value="8">8 Semester</option>
+    </select>
+    <label>Student</label>
+    <select id="feeStudent"></select>
+    <label>Total Fee</label>
+    <input id="feeTotal" type="number" min="0" placeholder="Total fee">
+    <label>Paid Fee</label>
+    <input id="feePaid" type="number" min="0" placeholder="Paid fee">
+    <label>Due Date</label>
+    <input id="feeDueDate" type="date">
+    <label>Receipt Number</label>
+    <input id="feeReceipt" type="text" placeholder="Receipt number">
+    <label>Remarks</label>
+    <input id="feeRemarks" type="text" placeholder="Remarks">
+    <button id="saveFee" type="button" class="btn">Save Fee Record</button>
+    <p id="feeMessage" class="message"></p>
+   </div>
+   <div id="staffFeeOutput"></div>
+  </div>
+
+  <!-- TIMETABLE -->
+  <div id="timetableSection" class="content hidden">
+   <button class="back" data-back>← Back</button>
+   <h2>📅 Department Timetable</h2>
+
+   <div class="profile">
+    <div>
+     <label>Department</label>
+     <input id="timetableDepartment" type="text" placeholder="Department">
+     <label>Semester</label>
+     <select id="timetableSemester">
+      <option value="1">1 Semester</option><option value="2">2 Semester</option>
+      <option value="3">3 Semester</option><option value="4">4 Semester</option>
+      <option value="5">5 Semester</option><option value="6">6 Semester</option>
+      <option value="7">7 Semester</option><option value="8">8 Semester</option>
+     </select>
+    </div>
+   </div>
+
+   <div id="staffTimetablePanel" class="hidden">
+    <div class="profile">
+     <div>
+      <label>Day</label>
+      <select id="timetableDay">
+       <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+       <option>Thursday</option><option>Friday</option><option>Saturday</option>
+      </select>
+      <label>Period</label>
+      <input id="timetablePeriod" type="text" placeholder="Example: Period 1">
+      <label>Subject</label>
+      <input id="timetableSubject" type="text" placeholder="Subject name">
+     </div>
+     <div>
+      <label>Start Time</label>
+      <input id="timetableStart" type="time">
+      <label>End Time</label>
+      <input id="timetableEnd" type="time">
+      <label>Faculty / Room</label>
+      <input id="timetableFaculty" type="text" placeholder="Faculty name">
+      <input id="timetableRoom" type="text" placeholder="Room number" style="margin-top:8px">
+      <button id="saveTimetable" class="btn">Save Timetable Entry</button>
+     </div>
+    </div>
+    <p id="timetableMessage" class="message"></p>
+   </div>
+
+   <div id="timetableOutput"></div>
+  </div>
+
+</section>
+
+<div class="footer">© 2027 SVPP Student Portal</div>
+
+<script>
+
+const API_URL = "/api";
+ const savedTheme=localStorage.getItem("svpp-theme");
+ if(savedTheme==="dark")document.body.classList.add("dark-theme");
+ function updateThemeButton(){
+  const toggle=document.getElementById("themeToggle");
+  const dark=document.body.classList.contains("dark-theme");
+  if(toggle){
+   toggle.textContent=dark?"☀️":"🌙";
+   toggle.title=dark?"Switch to light mode":"Switch to dark mode";
+  }
+ }
+ updateThemeButton();
+ document.getElementById("themeToggle").addEventListener("click",()=>{
+  document.body.classList.toggle("dark-theme");
+  const theme=document.body.classList.contains("dark-theme")?"dark":"light";
+  localStorage.setItem("svpp-theme",theme);
+  updateThemeButton();
+ });
+let currentDepartment="";
+let currentAccountIsStaff=false;
+let currentAccountRole="";
+
+/* PAGE NAVIGATION */
+function showPage(page){
+
+ document.getElementById("loginPage").classList.add("hidden");
+ document.getElementById("registerPage").classList.add("hidden");
+ document.getElementById("staffLoginPage").classList.add("hidden");
+ document.getElementById("resetPage").classList.add("hidden");
+ document.getElementById("forgotPage").classList.add("hidden");
+ document.getElementById("dashboardPage").classList.add("hidden");
+
+ document.getElementById(page).classList.remove("hidden");
+}
+
+/* OPEN REGISTER */
+document.getElementById("registerLink").addEventListener("click",function(e){
+
+ e.preventDefault();
+
+ document.getElementById("registerMessage").textContent="";
+ showPage("registerPage");
+
+});
+
+/* OPEN LOGIN */
+document.getElementById("loginLink").addEventListener("click",function(e){
+
+ e.preventDefault();
+ showPage("loginPage");
+
+});
+
+function openStaffLogin(role){
+ const title=role==="admin"?"Admin Login":"Faculty Login";
+ document.getElementById("staffLoginTitle").textContent=title;
+ document.getElementById("staffRole").value=role;
+ document.getElementById("staffLoginMessage").textContent="";
+ showPage("staffLoginPage");
+}
+
+document.getElementById("facultyLink").addEventListener("click",function(e){
+ e.preventDefault();
+ openStaffLogin("faculty");
+});
+
+document.getElementById("adminLink").addEventListener("click",function(e){
+ e.preventDefault();
+ openStaffLogin("admin");
+});
+
+document.getElementById("staffBackLink").addEventListener("click",function(e){
+ e.preventDefault();
+ showPage("loginPage");
+});
+
+document.getElementById("staffLoginForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+
+ const username=document.getElementById("staffUsername").value.trim();
+ const password=document.getElementById("staffPassword").value;
+ const role=document.getElementById("staffRole").value;
+ const message=document.getElementById("staffLoginMessage");
+
+ try{
+  const response=await fetch(API_URL+"/staff/login",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({username,password,role})
+  });
+  const data=await response.json();
+
+  if(!response.ok){
+   message.style.color="red";
+   message.textContent=data.error || "Login failed.";
+   return;
+  }
+
+  openDashboard(data.staff);
+ }catch(err){
+  message.style.color="red";
+  message.textContent="Cannot connect to server.";
+ }
+});
+
+/* REGISTRATION */
+document.getElementById("registerForm").addEventListener("submit",async function(e){
+
+ e.preventDefault();
+
+ const name=document.getElementById("regName").value.trim();
+ const roll=document.getElementById("regRoll").value.trim().toUpperCase();
+ const email=document.getElementById("regEmail").value.trim().toLowerCase();
+ const phone=document.getElementById("regPhone").value.trim();
+ const dept=document.getElementById("regDept").value;
+ const password=document.getElementById("regPassword").value;
+ const confirm=document.getElementById("regConfirm").value;
+
+ const message=document.getElementById("registerMessage");
+
+ function error(text){
+  message.style.color="red";
+  message.textContent=text;
+ }
+
+ if(!name || !roll || !email || !phone || !dept || !password || !confirm){
+  error("Please fill all fields!");
+  return;
+ }
+
+ if(!/^[0-9]{10}$/.test(phone)){
+  error("Enter valid 10 digit phone number!");
+  return;
+ }
+
+ if(password.length<6){
+  error("Password must be minimum 6 characters!");
+  return;
+ }
+
+ if(password!==confirm){
+  error("Passwords do not match!");
+  return;
+ }
+
+ try{
+  const response=await fetch(API_URL+"/register",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({name,roll,email,phone,dept,password})
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   error(data.error || "Registration failed.");
+   return;
+  }
+
+  alert("Registration Successful! Please Login.");
+  this.reset();
+  document.getElementById("loginRoll").value=roll;
+  document.getElementById("loginPassword").value="";
+  document.getElementById("loginMessage").textContent="";
+  showPage("loginPage");
+ }catch(err){
+  error("Cannot connect to server.");
+ }
+
+});
+
+/* LOGIN */
+document.getElementById("loginForm").addEventListener("submit",async function(e){
+
+ e.preventDefault();
+
+ const roll=document.getElementById("loginRoll").value.trim().toUpperCase();
+ const password=document.getElementById("loginPassword").value;
+
+ const message=document.getElementById("loginMessage");
+
+ try{
+  const response=await fetch(API_URL+"/login",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({roll,password})
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   message.style.color="red";
+   message.textContent=data.error || "Login failed.";
+   return;
+  }
+
+  openDashboard(data.student);
+ }catch(err){
+  message.style.color="red";
+  message.textContent="Cannot connect to server.";
+ }
+
+});
+
+/* DASHBOARD */
+function openDashboard(student){
+
+ showPage("dashboardPage");
+ currentDepartment=student.dept || "";
+ const materialDepartment=document.getElementById("materialDepartment");
+ const materialUploadDepartment=document.getElementById("materialUploadDepartment");
+ const paperDepartment=document.getElementById("paperDepartment");
+ const paperUploadDepartment=document.getElementById("paperUploadDepartment");
+ if(student.role==="admin"){
+  materialDepartment.value="All Departments";
+  materialUploadDepartment.value="CSE";
+  paperDepartment.value="All Departments";
+  paperUploadDepartment.value="CSE";
+ }else if(student.role==="faculty"){
+  materialDepartment.value="All Departments";
+  materialUploadDepartment.value="CSE";
+  paperDepartment.value="All Departments";
+  paperUploadDepartment.value="CSE";
+ }else{
+  materialDepartment.value=currentDepartment;
+  materialUploadDepartment.value=currentDepartment;
+  paperDepartment.value=currentDepartment;
+  paperUploadDepartment.value=currentDepartment;
+ }
+ [...materialDepartment.options].forEach(option=>{option.hidden=false});
+ [...materialUploadDepartment.options].forEach(option=>{option.hidden=false});
+
+ document.getElementById("studentName").textContent=student.name;
+ document.getElementById("pName").textContent=student.name;
+ document.getElementById("pRoll").textContent=student.roll || (student.role ? student.role.toUpperCase()+" / "+student.username : "");
+ document.getElementById("pPhone").textContent=student.phone || "N/A";
+ document.getElementById("pEmail").textContent=student.email || student.username;
+ document.getElementById("pDept").textContent=student.dept;
+ document.getElementById("pTime").textContent=new Date().toLocaleString();
+
+ document.getElementById("profileName").value=student.name || "";
+ document.getElementById("profileEmail").value=student.email || "";
+ document.getElementById("profilePhone").value=student.phone || "";
+ document.getElementById("profileDept").value=student.dept || "";
+ document.getElementById("timetableDepartment").value=student.dept || "";
+
+ const isStaff=Boolean(student.role);
+ currentAccountIsStaff=isStaff;
+ document.getElementById("studentImportPanel").classList.toggle("hidden",!isStaff);
+ currentAccountRole=student.role || "";
+ document.getElementById("portalTitle").textContent=student.role==="faculty"
+  ?"🎓 SVPCET Faculty Portal"
+  :student.role==="admin"
+   ?"🛡️ SVPCET Admin Portal"
+   :"🎓 SVPCET Student Portal";
+ document.getElementById("welcomeTitle").childNodes[0].textContent=
+  student.role==="faculty"?"Faculty Dashboard, "
+  :student.role==="admin"?"Admin Dashboard, "
+  :"Welcome, ";
+ document.getElementById("facultyToolsCard").style.display=
+  student.role==="faculty"?"block":"none";
+ document.getElementById("profileEmail").classList.toggle("hidden",isStaff);
+ document.getElementById("profileEmailLabel").classList.toggle("hidden",isStaff);
+ document.getElementById("profilePhone").classList.toggle("hidden",isStaff);
+ document.getElementById("profilePhoneLabel").classList.toggle("hidden",isStaff);
+
+ showHome();
+}
+
+/* HOME */
+function showHome(){
+
+ document.getElementById("homeSection").classList.remove("hidden");
+
+ ["materialsSection","papersSection","resultsSection","settingsSection","attendanceSection","timetableSection","feesSection"].forEach(id=>{
+  document.getElementById(id).classList.add("hidden");
+ });
+
+}
+
+document.getElementById("homeButton").addEventListener("click",showHome);
+
+document.getElementById("settingsButton").addEventListener("click",function(){
+ showHome();
+ document.getElementById("homeSection").classList.add("hidden");
+ document.getElementById("settingsSection").classList.remove("hidden");
+});
+
+document.getElementById("settingsBack").addEventListener("click",showHome);
+
+document.getElementById("profileForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const message=document.getElementById("profileMessage");
+ const email=document.getElementById("profileEmail").value.trim();
+ const phone=document.getElementById("profilePhone").value.trim();
+
+ try{
+  const response=await fetch(API_URL+"/profile",{
+   method:"PUT",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    name:document.getElementById("profileName").value.trim(),
+    dept:document.getElementById("profileDept").value.trim(),
+    email:email,
+    phone:phone
+   })
+  });
+  const data=await response.json();
+
+  if(!response.ok){
+   message.style.color="red";
+   message.textContent=data.error || "Profile update failed.";
+   return;
+  }
+
+  const account=data.student || data.staff;
+  openDashboard(account);
+  document.getElementById("homeSection").classList.add("hidden");
+  document.getElementById("settingsSection").classList.remove("hidden");
+  message.style.color="green";
+  message.textContent="Profile updated successfully.";
+ }catch(err){
+  message.style.color="red";
+  message.textContent="Cannot connect to server.";
+ }
+});
+
+document.getElementById("passwordForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const message=document.getElementById("passwordMessage");
+
+ try{
+  const response=await fetch(API_URL+"/password",{
+   method:"PUT",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    currentPassword:document.getElementById("currentPassword").value,
+    newPassword:document.getElementById("newPassword").value,
+    confirmPassword:document.getElementById("confirmPassword").value
+   })
+  });
+  const data=await response.json();
+
+  message.style.color=response.ok?"green":"red";
+  message.textContent=data.message || data.error || "Password update failed.";
+  if(response.ok)this.reset();
+ }catch(err){
+  message.style.color="red";
+  message.textContent="Cannot connect to server.";
+ }
+});
+
+document.getElementById("downloadStudentTemplate").addEventListener("click",function(){
+  window.location.href=API_URL+"/students/import/template";
+});
+
+document.getElementById("studentImportForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  const message=document.getElementById("studentImportMessage");
+  const file=document.getElementById("studentImportFile").files[0];
+  if(!file)return;
+
+  const formData=new FormData();
+  formData.append("file",file);
+
+  try{
+   const response=await fetch(API_URL+"/students/import",{method:"POST",body:formData});
+   const data=await response.json();
+   message.style.color=response.ok?"green":"red";
+   if(response.ok){
+    let details=`${data.message} Skipped: ${data.skipped}.`;
+    if(data.errors && data.errors.length)details+=" "+data.errors.slice(0,5).join(" ");
+    message.textContent=details;
+    if(data.imported)this.reset();
+   }else{
+    message.textContent=data.error||"Could not import students.";
+   }
+  }catch(err){
+   message.style.color="red";
+   message.textContent="Cannot connect to server.";
+  }
+});
+
+function attendanceTable(rows){
+ if(!rows.length)return "<p>No attendance records found.</p>";
+ return `<table class="attendance-table">
+  <thead><tr><th>Semester</th><th>Subject</th><th>Date</th><th>Status</th></tr></thead>
+  <tbody>${rows.map(row=>`
+   <tr><td>${row.semester}</td><td>${escapeHtml(row.subject)}</td>
+   <td>${escapeHtml(row.attendance_date)}</td>
+   <td>${row.status==="present"?"✅ Present":"❌ Absent"}</td></tr>`).join("")}</tbody>
+ </table>`;
+}
+
+function escapeHtml(value){
+ const span=document.createElement("span");
+ span.textContent=value ?? "";
+ return span.innerHTML;
+}
+
+async function openAttendance(){
+ if(currentAccountIsStaff){
+  document.getElementById("staffAttendancePanel").classList.remove("hidden");
+  document.getElementById("studentAttendancePanel").classList.add("hidden");
+  const departmentSelect=document.getElementById("attendanceDepartment");
+  if(currentAccountRole==="admin" || currentAccountRole==="faculty"){
+   departmentSelect.value="All Departments";
+  }else{
+   departmentSelect.value=currentDepartment;
+  }
+  await loadStaffStudents();
+ }else{
+  document.getElementById("staffAttendancePanel").classList.add("hidden");
+  document.getElementById("studentAttendancePanel").classList.remove("hidden");
+  await loadStudentAttendance();
+ }
+}
+
+async function loadStudentAttendance(){
+ try{
+  const response=await fetch(API_URL+"/attendance/me");
+  const data=await response.json();
+  document.getElementById("studentAttendanceOutput").innerHTML=response.ok
+   ?attendanceTable(data.attendance)
+   :`<p>${escapeHtml(data.error||"Could not load attendance.")}</p>`;
+ }catch(err){
+  document.getElementById("studentAttendanceOutput").textContent="Cannot connect to server.";
+ }
+}
+
+async function loadStaffStudents(){
+ try{
+  const department=document.getElementById("attendanceDepartment").value;
+  const response=await fetch(API_URL+"/students?department="+encodeURIComponent(department));
+  const data=await response.json();
+  const select=document.getElementById("attendanceStudent");
+  if(!response.ok){
+   document.getElementById("staffAttendanceOutput").textContent=data.error||"Could not load students.";
+   return;
+  }
+  select.replaceChildren();
+  data.students.forEach(student=>{
+   const option=document.createElement("option");
+   option.value=student.id;
+   option.textContent=`${student.roll} - ${student.name} (${student.dept})`;
+   select.appendChild(option);
+  });
+  if(data.students.length)await loadStaffAttendance(data.students[0].id);
+  else document.getElementById("staffAttendanceOutput").textContent="No students found.";
+ }catch(err){
+  document.getElementById("staffAttendanceOutput").textContent="Cannot connect to server.";
+ }
+}
+
+async function loadStaffAttendance(studentId){
+ try{
+  const department=document.getElementById("attendanceDepartment").value;
+  const response=await fetch(API_URL+"/attendance?department="+encodeURIComponent(department)+"&studentId="+encodeURIComponent(studentId));
+  const data=await response.json();
+  document.getElementById("staffAttendanceOutput").innerHTML=response.ok
+   ?attendanceTable(data.attendance)
+   :`<p>${escapeHtml(data.error||"Could not load attendance.")}</p>`;
+ }catch(err){
+  document.getElementById("staffAttendanceOutput").textContent="Cannot connect to server.";
+ }
+}
+
+document.getElementById("attendanceStudent").addEventListener("change",function(){
+ loadStaffAttendance(this.value);
+});
+
+document.getElementById("attendanceDepartment").addEventListener("change",function(){
+ loadStaffStudents();
+});
+
+document.getElementById("attendanceDate").value=new Date().toISOString().slice(0,10);
+
+document.getElementById("saveAttendance").addEventListener("click",async function(){
+ const message=document.getElementById("attendanceMessage");
+ try{
+  const response=await fetch(API_URL+"/attendance",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    studentId:document.getElementById("attendanceStudent").value,
+    semester:document.getElementById("attendanceSemester").value,
+    subject:document.getElementById("attendanceSubject").value.trim(),
+    attendanceDate:document.getElementById("attendanceDate").value,
+    status:document.getElementById("attendanceStatus").value
+   })
+  });
+  const data=await response.json();
+  message.style.color=response.ok?"green":"red";
+  message.textContent=data.message||data.error||"Could not save attendance.";
+  if(response.ok){
+   await loadStaffAttendance(document.getElementById("attendanceStudent").value);
+  }
+ }catch(err){
+  message.style.color="red";
+  message.textContent="Cannot connect to server.";
+ }
+});
+
+/* OPEN SECTIONS */
+document.querySelectorAll("[data-open]").forEach(button=>{
+
+ button.addEventListener("click",function(){
+
+  showHome();
+
+  document.getElementById("homeSection").classList.add("hidden");
+
+  const sections={
+   materials:"materialsSection",
+   papers:"papersSection",
+   results:"resultsSection",
+   attendance:"attendanceSection",
+   timetable:"timetableSection",
+   fees:"feesSection"
+  };
+
+  document.getElementById(sections[this.dataset.open]).classList.remove("hidden");
+  if(this.dataset.open==="attendance") openAttendance();
+  if(this.dataset.open==="materials") showMaterials(1);
+  if(this.dataset.open==="papers") showPapers(1);
+  if(this.dataset.open==="results") showResults(1);
+  if(this.dataset.open==="timetable") openTimetable();
+  if(this.dataset.open==="fees") openFees();
+
+ });
+
+});
+
+/* BACK BUTTON */
+document.querySelectorAll("[data-back]").forEach(button=>{
+ button.addEventListener("click",showHome);
+});
+
+/* LOGOUT */
+document.getElementById("logoutButton").addEventListener("click",async function(){
+
+ await fetch(API_URL+"/logout",{method:"POST"});
+ document.getElementById("loginForm").reset();
+ document.getElementById("loginMessage").textContent="";
+ showPage("loginPage");
+
+});
+
+/* FORGOT PASSWORD */
+document.getElementById("forgotLink").addEventListener("click",function(e){
+ e.preventDefault();
+ document.getElementById("forgotPageMessage").textContent="";
+ document.getElementById("forgotForm").classList.remove("hidden");
+ document.getElementById("otpVerifyForm").classList.add("hidden");
+ document.getElementById("otpResetForm").classList.add("hidden");
+ document.getElementById("forgotIdentity").value="";
+ document.getElementById("forgotOtp").value="";
+ document.getElementById("otpNewPassword").value="";
+ document.getElementById("otpConfirmPassword").value="";
+ showPage("forgotPage");
+});
+
+document.getElementById("forgotBackLink").addEventListener("click",function(e){
+ e.preventDefault();
+ showPage("loginPage");
+});
+
+document.getElementById("forgotForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const identity=document.getElementById("forgotIdentity").value.trim();
+ const message=document.getElementById("forgotPageMessage");
+ const body=identity.includes("@")
+  ?{email:identity.toLowerCase()}
+  :{roll:identity.toUpperCase()};
+
+ try{
+  const response=await fetch(API_URL+"/forgot",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(body)
+  });
+  const data=await response.json();
+  message.style.color=response.ok?"green":"red";
+  message.textContent=data.message||data.error||"Could not send reset link.";
+  if(response.ok){
+   document.getElementById("forgotForm").classList.add("hidden");
+   document.getElementById("otpVerifyForm").classList.remove("hidden");
+   if(data.developmentOtp){
+    message.textContent+=` Development OTP: ${escapeHtml(data.developmentOtp)}`;
+   }
+  }
+ }catch(err){
+  message.style.color="red";
+  message.textContent="Cannot connect to server.";
+ }
+});
+
+let verifiedOtp="";
+
+document.getElementById("otpVerifyForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const otp=document.getElementById("forgotOtp").value.trim();
+ const message=document.getElementById("forgotPageMessage");
+ try{
+  const response=await fetch(API_URL+"/forgot/verify-otp",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({otp})
+  });
+  const data=await response.json();
+  message.style.color=response.ok?"green":"red";
+  message.textContent=data.message||data.error||"Could not verify OTP.";
+  if(response.ok){
+   verifiedOtp=otp;
+   document.getElementById("otpVerifyForm").classList.add("hidden");
+   document.getElementById("otpResetForm").classList.remove("hidden");
+  }
+ }catch(err){
+  message.style.color="red";
+  message.textContent="Cannot connect to server.";
+ }
+});
+
+document.getElementById("otpResetForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const message=document.getElementById("forgotPageMessage");
+ try{
+  const response=await fetch(API_URL+"/forgot/reset",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    otp:verifiedOtp,
+    password:document.getElementById("otpNewPassword").value,
+    confirmPassword:document.getElementById("otpConfirmPassword").value
+   })
+  });
+  const data=await response.json();
+  message.style.color=response.ok?"green":"red";
+  message.textContent=data.message||data.error||"Could not reset password.";
+  if(response.ok){
+   this.reset();
+   setTimeout(()=>showPage("loginPage"),1500);
+  }
+ }catch(err){
+  message.style.color="red";
+  message.textContent="Cannot connect to server.";
+ }
+});
+
+/* SEMESTER SUBJECTS */
+const subjects={
+
+ 1:[
+  "Mathematics-I",
+  "Engineering Physics",
+  "Programming in C",
+  "Engineering Chemistry",
+  "English"
+ ],
+
+ 2:[
+  "Mathematics-II",
+  "Python Programming",
+  "Data Structures",
+  "Digital Logic",
+  "Communication Skills"
+ ],
+
+ 3:[
+  "Java Programming",
+  "Database Management Systems",
+  "Operating Systems",
+  "Computer Networks",
+  "Statistics"
+ ],
+
+ 4:[
+  "Design and Analysis of Algorithms",
+  "Software Engineering",
+  "Machine Learning",
+  "Web Technologies",
+  "Data Science"
+ ],
+
+ 5:[
+  "Artificial Intelligence",
+  "Cloud Computing",
+  "Data Mining",
+  "Computer Architecture",
+  "Elective-I"
+ ],
+
+ 6:[
+  "Deep Learning",
+  "Big Data Analytics",
+  "Cyber Security",
+  "Elective-II",
+  "Project Work"
+ ],
+
+ 7:[
+  "Advanced Data Science",
+  "Natural Language Processing",
+  "Elective-III",
+  "Internship",
+  "Project Work"
+ ],
+
+ 8:[
+  "Major Project",
+  "Seminar",
+  "Internship"
+ ]
+
+};
+
+/* CREATE SEMESTERS */
+function createSemesters(containerId,callback){
+ const container=document.getElementById(containerId);
+ const yearNames=["1st Year","2nd Year","3rd Year","4th Year"];
+
+ function renderYears(){
+  container.replaceChildren();
+  yearNames.forEach((yearName,yearIndex)=>{
+   const button=document.createElement("button");
+   button.textContent=yearName;
+   button.addEventListener("click",()=>renderSemesters(yearIndex+1));
+   container.appendChild(button);
+  });
+ }
+
+ function renderSemesters(year){
+  container.replaceChildren();
+  const start=(year-1)*2+1;
+
+  for(let semester=start;semester<start+2;semester++){
+   const button=document.createElement("button");
+   button.textContent=semester+" Semester";
+   button.addEventListener("click",()=>{
+    callback(semester);
+    renderSemesters(year);
+   });
+   container.appendChild(button);
+  }
+
+  const back=document.createElement("button");
+  back.textContent="← All Years";
+  back.style.gridColumn="1 / -1";
+  back.addEventListener("click",renderYears);
+  container.appendChild(back);
+ }
+
+ renderYears();
+}
+
+createSemesters("materialSemesters",showMaterials);
+createSemesters("paperSemesters",showPapers);
+createSemesters("resultSemesters",showResults);
+
+/* MATERIALS */
+function studentRoleIsFaculty(){
+ return currentAccountRole==="faculty";
+}
+
+document.getElementById("materialDepartment").addEventListener("change",function(){
+ const selectedSemester=document.getElementById("materialSemester").value;
+ showMaterials(Number(selectedSemester));
+});
+
+async function showMaterials(sem){
+ const output=document.getElementById("materialOutput");
+ output.replaceChildren();
+
+ document.getElementById("materialSemester").value=String(sem);
+ document.getElementById("materialUploadPanel").classList.toggle("hidden",!currentAccountIsStaff);
+ const department=document.getElementById("materialDepartment").value || currentDepartment;
+ document.getElementById("materialDepartment").value=department;
+ document.getElementById("materialUploadDepartment").value=
+  department==="All Departments"?"CSE":department;
+ if(!currentAccountIsStaff){
+  document.getElementById("materialDepartment").disabled=true;
+ }else{
+  document.getElementById("materialDepartment").disabled=false;
+  document.getElementById("materialUploadDepartment").disabled=false;
+  [...document.getElementById("materialDepartment").options].forEach(option=>{option.hidden=false});
+  [...document.getElementById("materialUploadDepartment").options].forEach(option=>{option.hidden=false});
+ }
+
+ const heading=document.createElement("h3");
+ heading.textContent=department+" - Semester "+sem+" Materials";
+ output.appendChild(heading);
+
+ try{
+  const response=await fetch(API_URL+"/materials?department="+encodeURIComponent(department)+"&semester="+encodeURIComponent(sem));
+  const data=await response.json();
+  if(!response.ok){
+   const p=document.createElement("p");
+   p.textContent=data.error||"Could not load materials.";
+   output.appendChild(p);
+   return;
+  }
+
+  if(!data.materials.length){
+   const p=document.createElement("p");
+   p.textContent="No study materials uploaded for this semester.";
+   output.appendChild(p);
+   return;
+  }
+
+  const grid=document.createElement("div");
+  grid.className="subjects";
+  data.materials.forEach(material=>{
+   const card=document.createElement("div");
+   card.className="item";
+   const title=document.createElement("h3");
+   title.textContent=material.subject+" - "+material.title;
+   if(department==="All Departments" && material.department){
+    const branch=document.createElement("p");
+    branch.textContent="Department: "+material.department;
+    card.appendChild(branch);
+   }
+   const size=document.createElement("p");
+   size.textContent=Math.max(1,Math.round(material.file_size/1024))+" KB";
+   const download=document.createElement("button");
+   download.textContent="Download";
+   download.addEventListener("click",()=>{
+    window.location.href=API_URL+"/materials/"+material.id+"/download";
+   });
+   card.append(title,size,download);
+
+   if(currentAccountIsStaff){
+    const remove=document.createElement("button");
+    remove.textContent="Delete";
+    remove.style.marginLeft="8px";
+    remove.style.background="#d92727";
+    remove.addEventListener("click",()=>deleteMaterial(material.id,sem));
+    card.appendChild(remove);
+   }
+   grid.appendChild(card);
+  });
+  output.appendChild(grid);
+ }catch(err){
+  const p=document.createElement("p");
+  p.textContent="Cannot connect to server.";
+  output.appendChild(p);
+ }
+}
+
+async function deleteMaterial(id,semester){
+ if(!confirm("Delete this study material?"))return;
+ const response=await fetch(API_URL+"/materials/"+id,{method:"DELETE"});
+ const data=await response.json();
+ alert(data.message||data.error||"Could not delete material.");
+ if(response.ok)showMaterials(semester);
+}
+
+document.getElementById("materialUploadForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const message=document.getElementById("materialUploadMessage");
+ const formData=new FormData();
+  formData.append("department",document.getElementById("materialUploadDepartment").value);
+ formData.append("semester",document.getElementById("materialSemester").value);
+ formData.append("subject",document.getElementById("materialSubject").value.trim());
+ formData.append("title",document.getElementById("materialTitle").value.trim());
+ formData.append("file",document.getElementById("materialFile").files[0]);
+
+ try{
+  const response=await fetch(API_URL+"/materials",{method:"POST",body:formData});
+  const data=await response.json();
+  message.style.color=response.ok?"green":"red";
+  message.textContent=data.message||data.error||"Could not upload material.";
+  if(response.ok){
+   this.reset();
+   showMaterials(document.getElementById("materialSemester").value);
+  }
+ }catch(err){
+  message.style.color="red";
+  message.textContent="Cannot connect to server.";
+ }
+});
+
+/* PAPERS */
+document.getElementById("paperDepartment").addEventListener("change",function(){
+ const selectedSemester=document.getElementById("paperSemester").value;
+ showPapers(Number(selectedSemester));
+});
+
+async function showPapers(sem){
+ const output=document.getElementById("paperOutput");
+ output.replaceChildren();
+
+ document.getElementById("paperSemester").value=String(sem);
+ document.getElementById("paperUploadPanel").classList.toggle("hidden",!currentAccountIsStaff);
+ const department=document.getElementById("paperDepartment").value || currentDepartment;
+ document.getElementById("paperDepartment").value=department;
+ document.getElementById("paperUploadDepartment").value=
+  department==="All Departments"?"CSE":department;
+ document.getElementById("paperDepartment").disabled=!currentAccountIsStaff;
+
+ const heading=document.createElement("h3");
+ heading.textContent=department+" - Semester "+sem+" Previous Papers";
+ output.appendChild(heading);
+
+ try{
+  const response=await fetch(API_URL+"/papers?department="+encodeURIComponent(department)+"&semester="+encodeURIComponent(sem));
+  const data=await response.json();
+  if(!response.ok){
+   const p=document.createElement("p");
+   p.textContent=data.error||"Could not load previous papers.";
+   output.appendChild(p);
+   return;
+  }
+  if(!data.papers.length){
+   const p=document.createElement("p");
+   p.textContent="No previous papers uploaded for this semester.";
+   output.appendChild(p);
+   return;
+  }
+
+  const grid=document.createElement("div");
+  grid.className="subjects";
+  data.papers.forEach(paper=>{
+   const card=document.createElement("div");
+   card.className="item";
+   const title=document.createElement("h3");
+   title.textContent=paper.subject+" - "+paper.title+(paper.year?" ("+paper.year+")":"");
+   if(department==="All Departments" && paper.department){
+    const branch=document.createElement("p");
+    branch.textContent="Department: "+paper.department;
+    card.appendChild(branch);
+   }
+   const size=document.createElement("p");
+   size.textContent=Math.max(1,Math.round(paper.file_size/1024))+" KB";
+   const download=document.createElement("button");
+   download.textContent="Download";
+   download.addEventListener("click",()=>{
+    window.location.href=API_URL+"/papers/"+paper.id+"/download";
+   });
+   card.append(title,size,download);
+
+   if(currentAccountIsStaff){
+    const remove=document.createElement("button");
+    remove.textContent="Delete";
+    remove.style.marginLeft="8px";
+    remove.style.background="#d92727";
+    remove.addEventListener("click",()=>deletePaper(paper.id,sem));
+    card.appendChild(remove);
+   }
+   grid.appendChild(card);
+  });
+  output.appendChild(grid);
+ }catch(err){
+  const p=document.createElement("p");
+  p.textContent="Cannot connect to server.";
+  output.appendChild(p);
+ }
+}
+
+async function deletePaper(id,semester){
+ if(!confirm("Delete this previous paper?"))return;
+ const response=await fetch(API_URL+"/papers/"+id,{method:"DELETE"});
+ const data=await response.json();
+ alert(data.message||data.error||"Could not delete paper.");
+ if(response.ok)showPapers(semester);
+}
+
+document.getElementById("paperUploadForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const message=document.getElementById("paperUploadMessage");
+ const formData=new FormData();
+ formData.append("department",document.getElementById("paperUploadDepartment").value);
+ formData.append("semester",document.getElementById("paperSemester").value);
+ formData.append("subject",document.getElementById("paperSubject").value.trim());
+ formData.append("title",document.getElementById("paperTitle").value.trim());
+ formData.append("year",document.getElementById("paperYear").value);
+ formData.append("file",document.getElementById("paperFile").files[0]);
+
+ try{
+  const response=await fetch(API_URL+"/papers",{method:"POST",body:formData});
+  const data=await response.json();
+  message.style.color=response.ok?"green":"red";
+  message.textContent=data.message||data.error||"Could not upload previous paper.";
+  if(response.ok){
+   this.reset();
+   showPapers(document.getElementById("paperSemester").value);
+  }
+ }catch(err){
+  message.style.color="red";
+  message.textContent="Cannot connect to server.";
+ }
+});
+
+/* RESULTS */
+function resultsTable(rows){
+ if(!rows.length)return "<p>No results published for this semester.</p>";
+ const passed=rows.filter(row=>row.status==="PASS").length;
+ const average=Math.round(rows.reduce((sum,row)=>sum+row.total_marks,0)/rows.length);
+ return `<p><b>Summary:</b> ${passed}/${rows.length} subjects passed | Average: ${average}/100</p>
+ <table class="results-table">
+  <thead><tr><th>Subject</th><th>Internal</th><th>External</th><th>Total</th><th>Grade</th><th>Status</th></tr></thead>
+  <tbody>${rows.map(row=>`
+   <tr><td>${escapeHtml(row.subject)}</td><td>${row.internal_marks}/30</td>
+   <td>${row.external_marks}/70</td><td>${row.total_marks}/100</td>
+   <td>${escapeHtml(row.grade)}</td>
+   <td style="color:${row.status==="PASS"?"green":"red"};font-weight:bold">${row.status}</td></tr>`).join("")}</tbody>
+ </table>`;
+}
+
+async function showResults(sem){
+ const output=document.getElementById("resultOutput");
+ output.innerHTML=`<h3 style="margin:20px 0">Semester ${sem} Results</h3>`;
+
+ if(currentAccountIsStaff){
+  document.getElementById("staffResultsPanel").classList.remove("hidden");
+  document.getElementById("resultSemester").value=String(sem);
+  document.getElementById("resultDepartment").value="All Departments";
+  await loadResultStudents(sem);
+ }else{
+  document.getElementById("staffResultsPanel").classList.add("hidden");
+  try{
+   const response=await fetch(API_URL+"/results/me?semester="+encodeURIComponent(sem));
+   const data=await response.json();
+   output.insertAdjacentHTML("beforeend",response.ok
+    ?resultsTable(data.results)
+    :`<p>${escapeHtml(data.error||"Could not load results.")}</p>`);
+  }catch(err){
+   output.insertAdjacentHTML("beforeend","<p>Cannot connect to server.</p>");
+  }
+ }
+}
+
+async function loadResultStudents(sem){
+ try{
+  const department=document.getElementById("resultDepartment").value;
+  const response=await fetch(API_URL+"/students?department="+encodeURIComponent(department));
+  const data=await response.json();
+  const select=document.getElementById("resultStudent");
+  if(!response.ok){
+   document.getElementById("staffResultsOutput").textContent=data.error||"Could not load students.";
+   return;
+  }
+  select.replaceChildren();
+  data.students.forEach(student=>{
+   const option=document.createElement("option");
+   option.value=student.id;
+   option.textContent=`${student.roll} - ${student.name} (${student.dept})`;
+   select.appendChild(option);
+  });
+  if(data.students.length)await loadStaffResults(data.students[0].id,sem);
+  else document.getElementById("staffResultsOutput").textContent="No students found.";
+ }catch(err){
+  document.getElementById("staffResultsOutput").textContent="Cannot connect to server.";
+ }
+}
+
+async function loadStaffResults(studentId,sem){
+ try{
+  const department=document.getElementById("resultDepartment").value;
+  const response=await fetch(API_URL+"/results?department="+encodeURIComponent(department)+"&studentId="+encodeURIComponent(studentId)+"&semester="+encodeURIComponent(sem));
+  const data=await response.json();
+  document.getElementById("staffResultsOutput").innerHTML=response.ok
+   ?resultsTable(data.results)
+   :`<p>${escapeHtml(data.error||"Could not load results.")}</p>`;
+ }catch(err){
+  document.getElementById("staffResultsOutput").textContent="Cannot connect to server.";
+ }
+}
+
+document.getElementById("resultStudent").addEventListener("change",function(){
+ loadStaffResults(this.value,document.getElementById("resultSemester").value);
+});
+
+document.getElementById("resultDepartment").addEventListener("change",function(){
+ loadResultStudents(document.getElementById("resultSemester").value);
+});
+
+document.getElementById("resultSemester").addEventListener("change",function(){
+ loadStaffResults(document.getElementById("resultStudent").value,this.value);
+});
+
+document.getElementById("saveResult").addEventListener("click",async function(){
+ const message=document.getElementById("resultMessage");
+ try{
+  const response=await fetch(API_URL+"/results",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    studentId:document.getElementById("resultStudent").value,
+    department:document.getElementById("resultDepartment").value,
+    semester:document.getElementById("resultSemester").value,
+    subject:document.getElementById("resultSubject").value.trim(),
+    internalMarks:Number(document.getElementById("resultInternal").value),
+    externalMarks:Number(document.getElementById("resultExternal").value)
+   })
+  });
+  const data=await response.json();
+  message.style.color=response.ok?"green":"red";
+  message.textContent=data.message||data.error||"Could not save result.";
+  if(response.ok){
+   document.getElementById("resultSubject").value="";
+   document.getElementById("resultInternal").value="";
+   document.getElementById("resultExternal").value="";
+   await loadStaffResults(document.getElementById("resultStudent").value,document.getElementById("resultSemester").value);
+  }
+ }catch(err){
+  message.style.color="red";
+  message.textContent="Cannot connect to server.";
+ }
+});
+
+/* PASSWORD RESET PAGE */
+const resetToken=new URLSearchParams(window.location.search).get("token");
+
+async function openResetPage(){
+ if(!resetToken)return false;
+ showPage("resetPage");
+ try{
+  const response=await fetch(API_URL+"/reset/validate?token="+encodeURIComponent(resetToken));
+  const data=await response.json();
+  if(!response.ok){
+   document.getElementById("resetMessage").style.color="red";
+   document.getElementById("resetMessage").textContent=data.error||"Reset link is invalid.";
+   document.getElementById("resetForm").classList.add("hidden");
+  }
+ }catch(err){
+  document.getElementById("resetMessage").textContent="Cannot connect to server.";
+ }
+ return true;
+}
+
+document.getElementById("resetForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const message=document.getElementById("resetMessage");
+ try{
+  const response=await fetch(API_URL+"/reset",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    token:resetToken,
+    password:document.getElementById("resetPassword").value,
+    confirmPassword:document.getElementById("resetConfirmPassword").value
+   })
+  });
+  const data=await response.json();
+  message.style.color=response.ok?"green":"red";
+  message.textContent=data.message||data.error||"Could not reset password.";
+  if(response.ok){
+   this.reset();
+   setTimeout(()=>{window.location.href="/";},1500);
+  }
+ }catch(err){
+  message.style.color="red";
+  message.textContent="Cannot connect to server.";
+ }
+});
+
+document.getElementById("resetBackLink").addEventListener("click",function(e){
+ e.preventDefault();
+ window.location.href="/";
+});
+
+/* TIMETABLE */
+function timetableTable(rows){
+ if(!rows.length)return "<p>No timetable entries found.</p>";
+ return `<table class="timetable-table">
+  <thead><tr><th>Day</th><th>Period</th><th>Time</th><th>Subject</th><th>Faculty</th><th>Room</th>${currentAccountIsStaff?"<th>Action</th>":""}</tr></thead>
+  <tbody>${rows.map(row=>`
+   <tr><td>${escapeHtml(row.day)}</td><td>${escapeHtml(row.period)}</td>
+   <td>${escapeHtml(row.start_time||"-")} - ${escapeHtml(row.end_time||"-")}</td>
+   <td>${escapeHtml(row.subject)}</td><td>${escapeHtml(row.faculty_name||"-")}</td>
+   <td>${escapeHtml(row.room||"-")}</td>
+   ${currentAccountIsStaff?`<td><button class="btn" style="margin:0;padding:8px;background:#d92727" onclick="deleteTimetable(${row.id})">Delete</button></td>`:""}
+   </tr>`).join("")}</tbody>
+ </table>`;
+}
+
+async function openTimetable(){
+ document.getElementById("staffTimetablePanel").classList.toggle("hidden",!currentAccountIsStaff);
+ await loadTimetable();
+}
+
+async function loadTimetable(){
+ const department=document.getElementById("timetableDepartment").value.trim();
+ const semester=document.getElementById("timetableSemester").value;
+ const output=document.getElementById("timetableOutput");
+ try{
+  const response=await fetch(API_URL+"/timetable?department="+encodeURIComponent(department)+"&semester="+encodeURIComponent(semester));
+  const data=await response.json();
+  output.innerHTML=response.ok?timetableTable(data.timetable)
+   :`<p>${escapeHtml(data.error||"Could not load timetable.")}</p>`;
+ }catch(err){
+  output.textContent="Cannot connect to server.";
+ }
+}
+
+document.getElementById("timetableDepartment").addEventListener("change",loadTimetable);
+document.getElementById("timetableSemester").addEventListener("change",loadTimetable);
+
+document.getElementById("saveTimetable").addEventListener("click",async function(){
+ const message=document.getElementById("timetableMessage");
+ try{
+  const response=await fetch(API_URL+"/timetable",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    department:document.getElementById("timetableDepartment").value.trim(),
+    semester:document.getElementById("timetableSemester").value,
+    day:document.getElementById("timetableDay").value,
+    period:document.getElementById("timetablePeriod").value.trim(),
+    startTime:document.getElementById("timetableStart").value,
+    endTime:document.getElementById("timetableEnd").value,
+    subject:document.getElementById("timetableSubject").value.trim(),
+    facultyName:document.getElementById("timetableFaculty").value.trim(),
+    room:document.getElementById("timetableRoom").value.trim()
+   })
+  });
+  const data=await response.json();
+  message.style.color=response.ok?"green":"red";
+  message.textContent=data.message||data.error||"Could not save timetable.";
+  if(response.ok){
+   document.getElementById("timetablePeriod").value="";
+   document.getElementById("timetableSubject").value="";
+   await loadTimetable();
+  }
+ }catch(err){
+  message.style.color="red";
+  message.textContent="Cannot connect to server.";
+ }
+});
+
+async function deleteTimetable(id){
+ if(!confirm("Delete this timetable entry?"))return;
+ try{
+  const response=await fetch(API_URL+"/timetable/"+id,{method:"DELETE"});
+  const data=await response.json();
+  alert(data.message||data.error||"Could not delete timetable entry.");
+  if(response.ok)await loadTimetable();
+ }catch(err){
+  alert("Cannot connect to server.");
+ }
+}
+
+/* FEE MODULE */
+function feeTable(fee){
+ const status=fee.status || (fee.due_fee===0?"Paid":fee.paid_fee>0?"Partial":"Pending");
+ const color=status==="Paid"?"green":status==="Partial"?"orange":"red";
+ return `<table class="results-table">
+  <thead><tr><th>Semester</th><th>Total Fee</th><th>Paid</th><th>Due</th><th>Status</th><th>Due Date</th><th>Receipt</th></tr></thead>
+  <tbody><tr><td>${escapeHtml(fee.semester)}</td><td>₹${Number(fee.total_fee||0)}</td>
+  <td>₹${Number(fee.paid_fee||0)}</td><td>₹${Number(fee.due_fee ?? (fee.total_fee-fee.paid_fee) ?? 0)}</td>
+  <td style="color:${color};font-weight:bold">${escapeHtml(status)}</td>
+  <td>${escapeHtml(fee.due_date||"Not set")}</td><td>${escapeHtml(fee.receipt_no||"-")}</td></tr></tbody>
+ </table>`;
+}
+
+async function openFees(){
+ document.getElementById("studentFeeOutput").replaceChildren();
+ document.getElementById("staffFeeOutput").replaceChildren();
+ document.getElementById("staffFeePanel").classList.toggle("hidden",!currentAccountIsStaff);
+
+ if(!currentAccountIsStaff){
+  try{
+   const response=await fetch(API_URL+"/fees/me");
+   const data=await response.json();
+   document.getElementById("studentFeeOutput").innerHTML=response.ok
+    ?feeTable(data.fee)
+    :`<p>${escapeHtml(data.error||"Could not load fee details.")}</p>`;
+  }catch(err){
+   document.getElementById("studentFeeOutput").textContent="Cannot connect to server.";
+  }
+ }else{
+  document.getElementById("feeDepartment").value="All Departments";
+  await loadFeeStudents();
+ }
+}
+
+async function loadFeeStudents(){
+ try{
+  const department=document.getElementById("feeDepartment").value;
+  const semester=document.getElementById("feeSemester").value;
+  const response=await fetch(API_URL+"/students?department="+encodeURIComponent(department));
+  const data=await response.json();
+  const select=document.getElementById("feeStudent");
+  select.replaceChildren();
+  if(!response.ok){
+   document.getElementById("staffFeeOutput").textContent=data.error||"Could not load students.";
+   return;
+  }
+  data.students.forEach(student=>{
+   const option=document.createElement("option");
+   option.value=student.id;
+   option.textContent=`${student.roll} - ${student.name} (${student.dept})`;
+   select.appendChild(option);
+  });
+  await loadFeeRecords(department,semester);
+ }catch(err){
+  document.getElementById("staffFeeOutput").textContent="Cannot connect to server.";
+ }
+}
+
+async function loadFeeRecords(department,semester){
+ try{
+  const response=await fetch(API_URL+"/fees?department="+encodeURIComponent(department)+"&semester="+encodeURIComponent(semester));
+  const data=await response.json();
+  if(!response.ok){
+   document.getElementById("staffFeeOutput").textContent=data.error||"Could not load fee records.";
+   return;
+  }
+  if(!data.fees.length){
+   document.getElementById("staffFeeOutput").innerHTML="<p>No fee records found.</p>";
+   return;
+  }
+  document.getElementById("staffFeeOutput").innerHTML=`<table class="results-table">
+   <thead><tr><th>Roll</th><th>Name</th><th>Department</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th></tr></thead>
+   <tbody>${data.fees.map(row=>{
+    const due=Math.max(0,row.due_fee);
+    const status=due===0?"Paid":row.paid_fee>0?"Partial":"Pending";
+    return `<tr><td>${escapeHtml(row.roll)}</td><td>${escapeHtml(row.name)}</td><td>${escapeHtml(row.dept)}</td>
+    <td>₹${row.total_fee}</td><td>₹${row.paid_fee}</td><td>₹${due}</td><td>${status}</td></tr>`;
+   }).join("")}</tbody></table>`;
+ }catch(err){
+  document.getElementById("staffFeeOutput").textContent="Cannot connect to server.";
+ }
+}
+
+document.getElementById("feeDepartment").addEventListener("change",loadFeeStudents);
+document.getElementById("feeSemester").addEventListener("change",function(){
+ loadFeeStudents();
+});
+
+document.getElementById("saveFee").addEventListener("click",async function(){
+ const message=document.getElementById("feeMessage");
+ try{
+  const response=await fetch(API_URL+"/fees",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    studentId:document.getElementById("feeStudent").value,
+    semester:document.getElementById("feeSemester").value,
+    totalFee:Number(document.getElementById("feeTotal").value),
+    paidFee:Number(document.getElementById("feePaid").value),
+    dueDate:document.getElementById("feeDueDate").value,
+    receiptNo:document.getElementById("feeReceipt").value.trim(),
+    remarks:document.getElementById("feeRemarks").value.trim()
+   })
+  });
+  const data=await response.json();
+  message.style.color=response.ok?"green":"red";
+  message.textContent=data.message||data.error||"Could not save fee record.";
+  if(response.ok)await loadFeeRecords(document.getElementById("feeDepartment").value,document.getElementById("feeSemester").value);
+ }catch(err){
+  message.style.color="red";
+  message.textContent="Cannot connect to server.";
+ }
+});
+
+/* RESTORE LOGIN SESSION */
+(async function(){
+ if(await openResetPage())return;
+ try{
+  const response=await fetch(API_URL+"/me");
+  if(response.ok){
+   const data=await response.json();
+   openDashboard(data.student || data.staff);
+  }else{
+   showPage("loginPage");
+  }
+ }catch(err){
+  showPage("loginPage");
+ }
+
+})();
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("/sw.js").catch(()=>{});
+ });
+}
+
+</script>
+
+</body>
+</html>

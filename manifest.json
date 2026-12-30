@@ -1,0 +1,19 @@
+{
+  "name": "SVPP Student Portal",
+  "short_name": "SVPP",
+  "description": "SVPP college student and faculty portal",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#dff3ed",
+  "theme_color": "#087cf5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/collge-logo.png.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
